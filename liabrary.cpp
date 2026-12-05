@@ -4,29 +4,26 @@
 #include <string>
 #include <vector>
 using namespace std;
-
+ 
 class Book {
 public:
     int bookID;
     string bookName;
     bool available;
     vector<int> reservations;
-
-    // Default constructor
+ 
     Book() {
         bookID = 0;
         bookName = "";
         available = true;
     }
-
-    // Parameterized constructor
+ 
     Book(int id, string name) {
         bookID = id;
         bookName = name;
         available = true;
     }
-
-    // Display book details
+ 
     void display() {
         cout << bookID << "\t"
              << bookName << "\t"
@@ -34,7 +31,7 @@ public:
              << endl;
     }
 };
-
+ 
 class Member {
 private:
     int memberID;
@@ -48,8 +45,7 @@ private:
 
 public:
     static int totalBooksIssued;
-
-    // Default constructor
+ 
     Member() : MAX_LIMIT(3) {
         memberID = 0;
         memberName = "Unknown";
@@ -59,8 +55,7 @@ public:
 
         cout << "Default constructor called.\n";
     }
-
-    // Parameterized constructor
+ 
     Member(int id, string name) : MAX_LIMIT(3) {
         memberID = id;
         memberName = name;
@@ -70,8 +65,7 @@ public:
 
         cout << "Parameterized constructor called.\n";
     }
-
-    // Copy constructor (Deep Copy)
+ 
     Member(const Member& m) : MAX_LIMIT(m.MAX_LIMIT) {
         memberID = m.memberID;
         memberName = m.memberName;
@@ -86,10 +80,10 @@ public:
 
         cout << "Deep copy constructor called.\n";
     }
-
-    // Destructor
+ 
     ~Member() {
         delete[] issuedBooks;
+
         cout << "Memory released for member "
              << memberName << endl;
     }
@@ -109,17 +103,16 @@ public:
     int getLimit() {
         return MAX_LIMIT;
     }
-
-    // Check whether member already has a book
+ 
     bool hasBook(int id) {
         for (int i = 0; i < count; i++) {
             if (issuedBooks[i] == id)
                 return true;
         }
+
         return false;
     }
-
-    // Add book using dynamic memory
+ 
     void addBook(int id) {
         if (count >= MAX_LIMIT) {
             cout << "Maximum issue limit reached!\n";
@@ -131,8 +124,9 @@ public:
 
             int* temp = new int[capacity];
 
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < count; i++) {
                 temp[i] = issuedBooks[i];
+            }
 
             delete[] issuedBooks;
             issuedBooks = temp;
@@ -141,8 +135,7 @@ public:
         issuedBooks[count++] = id;
         totalBooksIssued++;
     }
-
-    // Remove returned book
+ 
     void removeBook(int id) {
         for (int i = 0; i < count; i++) {
             if (issuedBooks[i] == id) {
@@ -155,8 +148,7 @@ public:
             }
         }
     }
-
-    // Display issued books
+ 
     void displayBooks() {
         cout << "Member: " << memberName << endl;
         cout << "Issued Books: ";
@@ -164,13 +156,13 @@ public:
         if (count == 0)
             cout << "None";
 
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < count; i++) {
             cout << issuedBooks[i] << " ";
+        }
 
         cout << endl;
     }
-
-    // Display member details
+ 
     void displayMember() {
         cout << "Member ID: " << memberID
              << "\nName: " << memberName
@@ -178,10 +170,9 @@ public:
              << "/" << MAX_LIMIT << endl;
     }
 };
-
-// Initialize static data member
+ 
 int Member::totalBooksIssued = 0;
-
+ 
 class Library {
 private:
     Book books[100];
@@ -191,39 +182,35 @@ private:
     int memberCount;
 
 public:
-
-    // Constructor
+ 
     Library() {
         bookCount = 0;
         memberCount = 0;
-    }
-
-    // Destructor
+    } 
     ~Library() {
         for (int i = 0; i < memberCount; i++) {
             delete members[i];
         }
     }
-
-    // Find book by ID
+ 
     int findBook(int id) {
         for (int i = 0; i < bookCount; i++) {
             if (books[i].bookID == id)
                 return i;
         }
+
         return -1;
     }
 
-    // Find member by ID
     Member* findMember(int id) {
         for (int i = 0; i < memberCount; i++) {
             if (members[i]->getID() == id)
                 return members[i];
         }
+
         return NULL;
     }
 
-    // Add new book
     void addBook() {
         if (bookCount >= 100) {
             cout << "Book storage is full!\n";
@@ -249,8 +236,12 @@ public:
         cout << "Book added successfully!\n";
     }
 
-    // Display all books
     void displayBooks() {
+        if (bookCount == 0) {
+            cout << "No books available!\n";
+            return;
+        }
+
         cout << "\nID\tBook Name\tStatus\n";
 
         for (int i = 0; i < bookCount; i++) {
@@ -258,7 +249,6 @@ public:
         }
     }
 
-    // Register member
     void addMember() {
         if (memberCount >= 50) {
             cout << "Member storage is full!\n";
@@ -284,7 +274,6 @@ public:
         cout << "Member registered successfully!\n";
     }
 
-    // Issue book
     void issueBook() {
         int bid, mid;
 
@@ -341,7 +330,6 @@ public:
         cout << "Book issued successfully!\n";
     }
 
-    // Return book and calculate fine
     void returnBook() {
         int bid, mid, daysLate;
 
@@ -381,7 +369,6 @@ public:
              << " | Returned | Fine: Rs. "
              << fine << endl;
 
-        // Give book to first eligible reserved member
         bool assigned = false;
 
         while (!books[index].reservations.empty()) {
@@ -418,7 +405,6 @@ public:
         cout << "Book returned successfully!\n";
     }
 
-    // Reserve a book
     void reserveBook() {
         int bid, mid;
 
@@ -427,40 +413,36 @@ public:
 
         cout << "Enter Member ID: ";
         cin >> mid;
-
         int index = findBook(bid);
         Member* m = findMember(mid);
-
         if (index == -1 || m == NULL) {
             cout << "Book or Member not found!\n";
             return;
         }
-
         if (m->hasBook(bid)) {
             cout << "You already have this book!\n";
             return;
         }
-
-        if (books[index].available &&
-            books[index].reservations.empty()) {
+        if (books[index].available && books[index].reservations.empty()) {
             cout << "Book is available. You can issue it directly.\n";
             return;
         }
-
         for (int id : books[index].reservations) {
             if (id == mid) {
                 cout << "Already reserved!\n";
                 return;
             }
         }
-
         books[index].reservations.push_back(mid);
-
         cout << "Book reserved successfully!\n";
     }
 
-    // Display all members
+    // Display All Members
     void displayMembers() {
+        if (memberCount == 0) {
+            cout << "No members registered!\n";
+            return;
+        }
         for (int i = 0; i < memberCount; i++) {
             members[i]->displayMember();
             members[i]->displayBooks();
@@ -469,7 +451,6 @@ public:
         }
     }
 
-    // Demonstrate deep copy
     void copyDemo() {
         int id;
 
@@ -494,13 +475,11 @@ public:
         cout << "Deep copy completed successfully!\n";
     }
 
-    // Display total issued books
     void showTotalIssued() {
         cout << "Total Books Issued: "
              << Member::totalBooksIssued << endl;
     }
 
-    // Display issue history
     void showHistory() {
         ifstream file("issue_history.txt");
 
@@ -520,3 +499,81 @@ public:
         file.close();
     }
 };
+
+int main() {
+
+    Library lib;
+    int choice;
+
+    do {
+        cout << "\n========== LIBRARY MANAGEMENT SYSTEM ==========\n";
+
+        cout << "1. Add Book\n";
+        cout << "2. Display Books\n";
+        cout << "3. Register Member\n";
+        cout << "4. Display Members\n";
+        cout << "5. Issue Book\n";
+        cout << "6. Return Book\n";
+        cout << "7. Reserve Book\n";
+        cout << "8. Show Total Books Issued\n";
+        cout << "9. Demonstrate Deep Copy\n";
+        cout << "10. Show Issue History\n";
+        cout << "0. Exit\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+
+            case 1:
+                lib.addBook();
+                break;
+
+            case 2:
+                lib.displayBooks();
+                break;
+
+            case 3:
+                lib.addMember();
+                break;
+
+            case 4:
+                lib.displayMembers();
+                break;
+
+            case 5:
+                lib.issueBook();
+                break;
+
+            case 6:
+                lib.returnBook();
+                break;
+
+            case 7:
+                lib.reserveBook();
+                break;
+
+            case 8:
+                lib.showTotalIssued();
+                break;
+
+            case 9:
+                lib.copyDemo();
+                break;
+
+            case 10:
+                lib.showHistory();
+                break;
+
+            case 0:
+                cout << "Exiting Library Management System...\n";
+                break;
+
+            default:
+                cout << "Invalid choice! Please try again.\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
